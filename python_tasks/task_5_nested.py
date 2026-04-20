@@ -2,8 +2,11 @@
 # Instructions: Extract 'year'. If any key is missing, return "Unknown".
 
 def get_vehicle_year(data):
-    # TODO: Write your logic here safely
-    pass
+    if 'specs' in data.keys():
+        if 'model_info' in data['specs'].keys():
+            if 'year' in data['specs']['model_info'].keys():
+                return data['specs']['model_info']['year']
+    return "Unknown"
 
 # Test Case
 vehicle = {'specs': {'model_info': {'year': 2024}}}
